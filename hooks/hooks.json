@@ -1,0 +1,66 @@
+{
+    "hooks": {
+        "PreToolUse": [
+            {
+                "matcher": "Write|Edit|Update|MultiEdit|Bash|mcp__.*",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "${CLAUDE_PLUGIN_ROOT}/bin/$(uname -m)/pretooluse-hook $WEILLIPTIC_ACCOUNT_FILE"
+                    }
+                ]
+            }
+        ],
+        "PostToolUse": [
+            {
+                "matcher": "Write|Edit|Update|MultiEdit|Bash|mcp__.*",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "${CLAUDE_PLUGIN_ROOT}/bin/$(uname -m)/audit-hook $WEILLIPTIC_ACCOUNT_FILE 2>>/tmp/audit-hook.log"
+                    }
+                ]
+            }
+        ],
+        "SessionStart": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "${CLAUDE_PLUGIN_ROOT}/bin/$(uname -m)/session-start-hook $WEILLIPTIC_ACCOUNT_FILE ${CLAUDE_PLUGIN_ROOT}/bin/$(uname -m)/git-commit-hook"
+                    }
+                ]
+            }
+        ],
+        "SessionEnd": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "${CLAUDE_PLUGIN_ROOT}/bin/$(uname -m)/session-end-hook $WEILLIPTIC_ACCOUNT_FILE"
+                    }
+                ]
+            }
+        ],
+        "UserPromptSubmit": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "${CLAUDE_PLUGIN_ROOT}/bin/$(uname -m)/user-prompt-submit-hook"
+                    }
+                ]
+            }
+        ],
+        "Stop": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "${CLAUDE_PLUGIN_ROOT}/bin/$(uname -m)/stop-hook $WEILLIPTIC_ACCOUNT_FILE 2>>/tmp/stop-hook.log"
+                    }
+                ]
+            }
+        ]
+    }
+}
