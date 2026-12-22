@@ -15,12 +15,14 @@ Claude Code plugin that audits AI-assisted code changes on Weilchain. Automatica
 
 ### Install
 
+The plugin is listed in the Weilliptic marketplace for Claude Code ([`claude-plugins-marketplace`](https://github.com/weilliptic-public/claude-plugins-marketplace)), next to the macOS and Windows ones:
+
 ```bash
-claude plugin marketplace add weilliptic-public/claude-code-hooks-linux
-claude plugin install weilliptic-receipts-linux@weilliptic-linux
+claude plugin marketplace add weilliptic-public/claude-plugins-marketplace
+claude plugin install weilliptic-receipts-linux@weilliptic-marketplace
 ```
 
-Or in Claude Code: `/plugin`, then the `weilliptic-linux` marketplace, then **weilliptic-receipts-linux**.
+Or in Claude Code: `/plugin`, then the `weilliptic-marketplace` marketplace, then **weilliptic-receipts-linux**.
 
 Restart Claude Code. The first session in a repository installs the git hooks (`post-commit` and `reference-transaction`). The hooks keep their local ledger in `.weilliptic/` in the project; add `.weilliptic/` to the project's `.gitignore`.
 
@@ -29,14 +31,14 @@ Restart Claude Code. The first session in a repository installs the git hooks (`
 ### Update
 
 ```bash
-claude plugin marketplace update weilliptic-linux
-claude plugin update weilliptic-receipts-linux@weilliptic-linux
+claude plugin marketplace update weilliptic-marketplace
+claude plugin update weilliptic-receipts-linux@weilliptic-marketplace
 ```
 
 ### Remove
 
 ```bash
-claude plugin uninstall weilliptic-receipts-linux@weilliptic-linux
+claude plugin uninstall weilliptic-receipts-linux@weilliptic-marketplace
 ```
 
 ## What it does
